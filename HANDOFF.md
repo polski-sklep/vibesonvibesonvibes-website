@@ -1,6 +1,6 @@
 # Website implementation handoff
 
-Updated: 2026-09-11 for the approved landing-animation release. Original baseline: `f72ef5e`; deployment also preserves the subsequent fitness-tracker usable flag from remote `6657750`. Publishing uses GitHub `main` → Netlify; confirm live status against the deployment records and smoke-test results.
+Updated 20 December 2026. The review branch `codex/blog-preview` includes the changes through `c66198a` on main. Merging into `main` triggers the production Netlify deployment. Keep the blog in preview until launch is requested.
 
 ## Sources and scope
 
@@ -11,23 +11,61 @@ Updated: 2026-09-11 for the approved landing-animation release. Original baselin
 
 ## Already implemented
 
-- Framework-free static portfolio: inline HTML/CSS/app JavaScript plus `js/hero-animation.js`; no build step, package manifest, backend, or analytics.
+- Framework-free static portfolio: inline HTML/CSS/app JavaScript plus `js/hero-animation.js`; no runtime framework or backend. The blog now has a local generation step and optional analytics hooks, disabled by default.
 - Fullscreen retro collage hero with closed, rotating faceted crystal meshes; slow clouds behind a travelling wave across transparent screen artwork; stepped telescoping straws; and a tiny aircraft with one pink trail. Automatic zoom into the CRT and fullscreen VibeWire app lock remain.
 - One hero click or sufficient downward wheel intent trigger automatic entry. Close, Escape, or sufficient upward wheel intent return to the hero. Modal scrolling is protected from triggering that return.
-- LimeWire-style green/beige chrome, dense striped tables, blue selection and readiness bars, tooltips, responsive filters, and two tabs: **Search / Share** and **Connect**. No About section or email.
-- Nine entries: six projects (`AIIC`, `nutrAI`, AI curriculum ingest, Telegram contact graph, fitness tracker, `POP`) and three skills (`sharpener`, `distil`, `concise`). Categories/tech counts derive from `apps[]`; row numbers are 1–9. `unpack` and `github-deploy` were subsequently removed.
+- LimeWire-style green/beige chrome, dense striped tables, blue selection and readiness bars, tooltips, responsive filters, and navigation for **Search / Share**, **Blog**, and **Connect**. No About section or email.
+- Nine entries: six projects (`AIIC`, `nutrAI`, AI curriculum ingest, Telegram contact graph, fitness tracker, Dr. Brainrot) and three skills (`sharpener`, `distil`, `concise`). Categories/tech counts derive from `apps[]`; row numbers are 1–9. `unpack` and `github-deploy` were subsequently removed.
 - Single-click project rows open their individual GitHub repositories. Skill rows open a readable in-page modal with individual Markdown download; Skills view also offers a client-generated ZIP. Embedded skill text supports `file://` previews.
 - Project tooltips require a mouse pointer, hover support, a fine primary pointer and a viewport wider than 768px. Touch input, narrow layouts and coarse-pointer devices suppress them in both JavaScript and CSS; clicks, pointer cancellation and blur dismiss them.
 - Main **Download** action opens the GitHub profile; main **Browse Host** opens Connect. These are newer choices than the brief's selected-project behavior. Connect links to GitHub, X, and LinkedIn.
-- Bottom Development Progress panel is intentionally static: four original projects with readiness labels 4/5, 4/5, 3/5, 2/5. It does not simulate active downloads.
+- Bottom Development Progress uses the same `apps[].quality` ratings as the stars. All six non-skill projects are derived from the catalogue; percentages, status and labels are computed by `readiness(app)`. Never store independent readiness values. This rule is in AGENTS.md and covered by the browser regression check.
 - AVIF → WebP → PNG hero fallback, image loading gate, favicon, share metadata, robots, sitemap, and Netlify routing/security/cache configuration.
+
+## Music and local-file navigation — 2026-10-13
+
+- Downloads toolbar Pause is now Play. `js/music-player.js` loads Spotify only on click, opens a compact matching player, and synchronizes Play/Pause with playback events. Closing/Escape pauses playback; Escape does not also leave the portfolio.
+- Track: `3gz4hYRbU6wzZ5IcbvChjT`; embed requests `t=22`. Real Chromium playback succeeded, but signed-out Spotify supplied a preview. Exact 22-second full-song playback for every visitor is not guaranteed; a user-supplied audio file would be needed for that behavior without Spotify account restrictions.
+- Playback control checks covered lazy loading, timestamp request, play/pause, close and Escape. This change is included in the preview branch.
+- Local `file://` Blog links now open explicit `index.html` files; reader/library/project links are resolved against the local project directory. Hash routing uses the document URL rather than the directory base, avoiding a browser history error.
+
+## Blog implementation
+
+- Initial visual alignment pass: main app and blog now share `css/vibewire-shell.css`; duplicate main-app frame rules were removed. Blog pages embed the shared CSS so they remain standalone. Keep generated HTML in sync by rebuilding after shared-style edits.
+- Follow-up visual pass (2026-10-17): blog header is now generated from the actual main-app header in `index.html` (marked boundaries). Both use the same File/View/Tools/Help menu, window buttons, tab positions, red-close file tabs, warning bars, striped table rules, icon action row and status treatment. Library file details occupy a full-width lower pane like Downloads. Open File follows the selected details row, including local-file navigation. The reader retains larger body text. Rebuild after header or shared-CSS edits; changes are local.
+- Narrow-window correction (2026-10-17): compact 21px article rows with #/Name/Type/Read time; click row number to select details, title to open. Working Filter drawer handles All/Shared/Preview and empty categories. Lower pane is a compact metadata table with Save File, Copy Link and Search / Share toolbar. Header tabs have stable widths on narrow screens; favicon matches the main site. At 690×854, tested app/blog row heights and main panel boundaries match. Physical-device testing and deployment remain outstanding.
+- The library shows numbered rows, file type, date published, subjects and reading time. Select the number to view details or the name to open an article. The table scrolls horizontally on phones.
+- Reader keeps a 180px contents sidebar, 740px reading column, 28px title and 16px body. Workflow controls now share the app's title gradient, beveled buttons and blue selected state. Mobile article actions and workflow controls retain 44px touch targets.
+- Browser checks compare app/blog title bar, menu, toolbar, tab dimensions/styles and sidebar width exactly, plus multi-file selection, keyboard, touch, standalone files and 320/390/768/1440px overflow. A real first article and physical-device review are still outstanding; this pass uses the labelled workflow preview.
+
+- Branding update: all product-facing vibewire naming is lowercase. The project catalogue is **Stuff**; explanatory and search/social metadata copy uses **built with AI**. Removed vibe-coding terminology from the rendered website and its generating sources. Blog/Explore icons now use a native 16×16 drawing to match adjacent controls.
+
+- Latest navigation pass removes the Downloads toolbar Launch button. Explore is a real link to the blog library, including local-file previews. Top Blog tab, Explore and generated blog chrome/listings use the same 16px beveled document-stack icon (`images/ui/blog-file.svg`); article pages inline it to remain self-contained.
+- Suggested next feature (not yet implemented): Copy for AI / Markdown export with title, author, date, source links, full article text and a textual/data representation of each interactive. Optional prompts should distinguish author claims from AI suggestions.
+
+- Local preview: `npm run preview` runs `scripts/preview.mjs` on 127.0.0.1:4180 with `/apps/` rewrite support. A stopped server causes connection-refused errors; restart it before sharing localhost links.
+
+- Latest copy pass keeps **Blog** navigation but uses **Library**, **Shared files**, **File details**, **Preview files** and **Open interactive** within it. Posts retain readable document layouts inside the LimeWire-style window.
+- Each article supports `xArticleUrl`: **Read on X ↗** appears below its title/metadata and opens the actual X Article/thread. Add the URL after the X edition is published and rebuild; no URL is invented. Only the preview displays a disabled, explicitly unpublished example of the link.
+
+- `/blog/` is an empty published library with a separately labelled reader preview. `/blog/reader-preview/` contains selected routes from **Visualize my AI workflow**, not a finished article or the complete map.
+- Four tappable workflow paths distinguish input, data transfer, action/request, decision/approval and feedback. Explanations stay in the page; mobile does not depend on hover.
+- Every article is one self-contained HTML file with inline styles/scripts and full static text. Without JavaScript, all workflow paths and explanations remain visible. Social cards are separate 1200×630 PNGs, with per-page Open Graph/X metadata in the initial source.
+- Contents links, print support, clipboard fallback, X/LinkedIn UTM deep links, RSS and sitemap generation are implemented. Preview pages use `noindex` and are excluded from RSS/sitemap; they would still be publicly accessible if deployed.
+- No article or analytics account has been supplied. Published count is zero and tracking is off. Hooks support a later Plausible or Umami connection without affecting reading.
+- Blog source, generated output and publishing instructions: `docs/blog-publishing.md`. Validation: `docs/blog-validation.md`.
 
 ## File structure
 
 ```text
-index.html                 App, data, styles, embedded skill JSON, static poster
+index.html                 App, data, local styles, embedded skill JSON, static poster
+css/vibewire-shell.css      Shared frame styles; embedded by the blog builder
 js/hero-animation.js        Canvas compositor, meshes, wave, straws, flyover
-docs/                      Animation brief and final asset-generation prompts
+blog-src/                  Article metadata/HTML/scripts, reader styles and settings
+blog/                      Generated library, self-contained articles, RSS, OG PNGs
+scripts/                   Blog generator, share-image renderer, scaffolder and checks
+package.json               Local build:blog and test:blog commands (Playwright)
+docs/                      Animation and blog publishing/validation notes
 netlify.toml               Publish root, /apps/ rewrites, response headers
 robots.txt, sitemap.xml    Discovery metadata
 HANDOFF.md                 Current continuation checkpoint
@@ -87,12 +125,24 @@ images/
 - **Reduced motion implemented:** animation uses the original static poster and the entry zoom is bypassed.
 - **Accessibility/touch gaps:** hero and result rows lack keyboard activation; modal lacks focus trapping/restoration. There is no touch-swipe entry handler, and the hero is only 100vh, so mobile scroll entry needs an explicit check; a single tap remains available.
 - **QA limits:** local checks use Chromium, including mobile-sized viewports. Physical iOS/Android and Safari behavior still need checking; no claim of production deployment or external repository verification.
-- **Data/docs drift:** the bottom panel still lists four projects while the catalogue has six. Retain its static behavior; decide whether to add the two new projects. Facts file still says Cloudflare Pages and ~34 KB, conflicting with Netlify evidence and the current 167,439-byte HTML. It also has unresolved claims and only brief repo-card entries for nutrAI/POP. Brief/checklist retain obsolete counts, routes, double-click behavior, and progress percentages.
+- The older brief and publishing checklist still contain obsolete counts, routes and interaction notes. Check the current catalogue and Netlify configuration before relying on them.
 - Earlier checks: all three embedded skill bodies exactly match their files (268/224/279 lines). Animation browser-check results are recorded in `docs/animation-validation.md`.
 
 ## Exact next tasks, in order
 
+1. Review the local blog at `http://127.0.0.1:4180/blog/` and its workflow reader preview. No finished article has been provided; retain the explicit preview label.
+2. Write the first article using `scripts/new-article.mjs`; add its complete static text and interactive. Build with `npm run build:blog` and check with `npm run test:blog`. Commit generated `blog/` output with the source; Netlify still publishes the root with no build command.
+3. Test the finished article on a physical phone, check its share card on X/LinkedIn after deployment, then record its interactive and prepare the native social versions. Emulated phone checks are complete; physical-device and real preview-cache checks are not.
+4. Connect Plausible or Umami when account details exist, rebuild, and verify actual events in the dashboard. Tracking stays off meanwhile.
+5. Deploy the reviewed blog via the existing GitHub/Netlify flow and check `/blog/`, article and image URLs, and existing `/apps/` routing. Do not add a redirect that captures the blog paths.
+
+### Existing portfolio follow-ups
+
 1. Review the running local preview at `http://127.0.0.1:4180/`; refine animation strength/appearance if requested. Check Safari and physical mobile devices, especially the existing touch-entry behavior.
 2. Add keyboard hero/row activation and modal focus handling. Mobile swipe entry remains a separate usability task; a single tap now enters.
-3. Reconcile the static readiness panel (four projects vs six listed projects) and portfolio facts against supported evidence. Refresh stale sections in the older brief/checklist without inventing missing claims.
+3. Keep readiness stars and bars derived from the same catalogue rating; reconcile portfolio facts against supported evidence. Refresh stale sections in the older brief/checklist without inventing missing claims.
 4. For subsequent releases, commit the reviewed working tree and deploy through GitHub/Netlify. Confirm the actual published revision and smoke-test `/`, `/apps`, `/apps/`, `/#connect`, `/#app/search`, `/#app/network`, and `/#app/skills`, including refresh, assets, downloads and return-to-hero. Retain the 200 rewrites; do not restore the slash 301.
+
+### Blog metadata update — 2026-10-17
+
+Added a visible Date published column and Subject tags to the library. Tags come from each article JSON `tags` array and also render in its header. The workflow preview uses AI, Workflows and Automation and remains Unpublished. Narrow screens retain both columns in the horizontally scrollable file list.

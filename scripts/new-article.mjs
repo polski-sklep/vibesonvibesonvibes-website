@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const [slug,...words]=process.argv.slice(2);
+if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug||'')||!words.length)throw new Error('Usage: node scripts/new-article.mjs my-article "Article title"');
+const base=path.join(root,'blog-src/articles',slug);
+if(fs.existsSync(base+'.json')||fs.existsSync(base+'.html'))throw new Error('That article already exists.');
+const metadata={slug,status:'preview',title:words.join(' '),description:'Replace this with a concise, accurate preview of the finished article.',category:'Notes',tags:[],date:null,xArticleUrl:'',body:slug+'.html',sections:[{id:'start',title:'Start here'}]};
+fs.writeFileSync(base+'.json',JSON.stringify(metadata,null,2)+'\n');
+fs.writeFileSync(base+'.html','<p class="lede">Write the opening here.</p>\n<section aria-labelledby="start"><h2 id="start">Start here</h2>\n<p>Write the complete article as HTML. Add semantic headings, links and a useful static fallback for every interactive.</p></section>\n');
+console.log(`Created blog-src/articles/${slug}.{json,html}. Edit the source, then run npm run build:blog. Preview pages are public if deployed.`);

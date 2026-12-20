@@ -1,0 +1,31 @@
+{
+  "slug": "reader-preview",
+  "status": "preview",
+  "title": "Follow the flow.",
+  "description": "An interactive reader preview: trace a few paths through an AI workflow, from the first input to the human decision.",
+  "category": "Workflow preview",
+  "date": null,
+  "xArticleUrl": "",
+  "body": "reader-preview.html",
+  "interactive": "reader-preview.js",
+  "interactiveId": "try-it",
+  "sections": [
+    {
+      "id": "connections",
+      "title": "Follow the connections"
+    },
+    {
+      "id": "try-it",
+      "title": "Explore a workflow"
+    },
+    {
+      "id": "human-decision",
+      "title": "Find the human decision"
+    }
+  ],
+  "tags": [
+    "AI",
+    "Workflows",
+    "Automation"
+  ]
+}

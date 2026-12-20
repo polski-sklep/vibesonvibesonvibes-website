@@ -1,0 +1,10 @@
+{
+  "name": "vibewire-website",
+  "private": true,
+  "scripts": {
+    "preview": "node scripts/preview.mjs",
+    "build:blog": "node scripts/build-blog.mjs && node scripts/render-blog-previews.mjs",
+    "test:blog": "node scripts/test-blog.mjs"
+  },
+  "devDependencies": { "playwright": "1.62.1" }
+}

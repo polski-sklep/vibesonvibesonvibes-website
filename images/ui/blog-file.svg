@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blog-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+  <path fill="#74796d" d="M1 3h9l3 3v10H1z"/>
+  <path fill="#d8dccd" d="M2 4h7v3h3v8H2z"/>
+  <path fill="#59624d" d="M4 0h7l4 4v10H4z"/>
+  <path fill="#fffef2" d="M5 1h5v4h4v8H5z"/>
+  <path fill="#bfc9a9" d="M11 1v3h3z"/>
+  <path fill="#759d35" d="M6 3h3v1H6z"/>
+  <path fill="#7f8b72" d="M6 6h6v1H6zm0 3h6v1H6zm0 3h3v1H6z"/>
+  <path fill="#456516" d="M12 10h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/>
+  <path fill="#8dc63f" d="M12 11h1v2h2v1h-2v1h-1v-1h-1v-1h1z"/>
+</svg>
