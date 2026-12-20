@@ -9,10 +9,13 @@
     // on /apps/. Local file previews resolve relative to this HTML instead.
     if (location.protocol === "file:") {
       document.querySelector("base").href = new URL(".", location.href).href;
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll('a[href="blog/"]').forEach(link => link.href = 'blog/index.html');
+      });
     }
   </script>
-  <title>VibeWire PRO 4.20.69 - vibesonvibesonvibes.com</title>
-  <meta name="description" content="A chaotic retro internet portfolio disguised as VibeWire: browse Jacob Kowalewski's vibecoded apps, agents, and odd useful systems through a Windows 95/LimeWire fever dream.">
+  <title>vibewire PRO 4.20.69 - vibesonvibesonvibes.com</title>
+  <meta name="description" content="A chaotic retro internet portfolio disguised as vibewire: browse Jacob Kowalewski's apps, agents, and useful systems built with AI through a Windows 95/LimeWire fever dream.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://vibesonvibesonvibes.com/">
   <link rel="icon" type="image/png" href="images/aku-aku.png">
@@ -20,16 +23,16 @@
   <link rel="apple-touch-icon" href="images/aku-aku.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="vibesonvibesonvibes.com">
-  <meta property="og:title" content="VibeWire PRO 4.20.69">
-  <meta property="og:description" content="A chaotic retro internet portfolio disguised as a LimeWire-era app for vibecoded projects, agents, and useful personal systems.">
+  <meta property="og:title" content="vibewire PRO 4.20.69">
+  <meta property="og:description" content="A chaotic retro internet portfolio disguised as a LimeWire-era app for projects, agents, and useful personal systems built with AI.">
   <meta property="og:url" content="https://vibesonvibesonvibes.com/">
   <meta property="og:image" content="https://vibesonvibesonvibes.com/images/new/vibesvibesvibes-website-click-for-vibes.webp">
   <meta property="og:image:type" content="image/webp">
   <meta property="og:image:width" content="1672">
   <meta property="og:image:height" content="940">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="VibeWire PRO 4.20.69">
-  <meta name="twitter:description" content="A chaotic retro internet portfolio disguised as a LimeWire-era app for vibecoded projects, agents, and useful personal systems.">
+  <meta name="twitter:title" content="vibewire PRO 4.20.69">
+  <meta name="twitter:description" content="A chaotic retro internet portfolio disguised as a LimeWire-era app for projects, agents, and useful personal systems built with AI.">
   <meta name="twitter:image" content="https://vibesonvibesonvibes.com/images/new/vibesvibesvibes-website-click-for-vibes.webp">
   <link rel="preload" as="image" href="images/new/vibesvibesvibes-website-click-for-vibes.avif" type="image/avif" fetchpriority="high">
   <link rel="preload" as="image" href="images/new/vibesvibesvibes-website-click-for-vibes.webp" type="image/webp" fetchpriority="high">
@@ -37,24 +40,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --lw-green: #7db72f;
-      --lw-green-dark: #4a8c00;
-      --lw-green-light: #a6d44e;
-      --lw-bg: #ece9d8;
-      --lw-toolbar-top: #f6f4ec;
-      --lw-toolbar-bot: #dcd8c8;
-      --lw-border: #999;
-      --lw-border-light: #ccc;
-      --lw-blue-sel: #3169c6;
-      --lw-blue-light: #ccdcf5;
-      --lw-yellow-warn: #fff8d0;
-      --lw-yellow-border: #e0c840;
-      --lw-text: #000;
-      --lw-text-gray: #4a4a4a;
-      --lw-sidebar-bg: #f5f3ec;
-    }
-
     * {
       box-sizing: border-box;
     }
@@ -284,20 +269,6 @@
       line-height: 1.3;
     }
 
-    .title-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 26px;
-      min-height: 26px;
-      padding: 3px 6px;
-      color: #fff;
-      background: linear-gradient(180deg, #a0b44c 0%, #6e8a28 30%, #5a7a18 70%, #4a6a10 100%);
-      font-size: 12px;
-      font-weight: 700;
-      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.55);
-      cursor: default;
-    }
 
     .title-left,
     .window-buttons,
@@ -307,124 +278,24 @@
       align-items: center;
     }
 
-    .title-left {
-      min-width: 0;
-      gap: 5px;
-    }
 
-    .lime-icon {
-      display: inline-block;
-      width: 16px;
-      height: 16px;
-      min-width: 16px;
-      border: 1px solid rgba(0, 0, 0, 0.35);
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 36% 32%, #f5ffd5 0 12%, transparent 13%),
-        radial-gradient(circle at 50% 50%, #c7f35f 0 35%, #7db72f 58%, #3f8300 100%);
-      box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.7);
-    }
 
-    .title-text {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
 
-    .window-buttons {
-      gap: 2px;
-      padding-left: 6px;
-    }
 
-    .win-btn {
-      width: 20px;
-      height: 18px;
-      padding: 0;
-      border: 1px solid #5b6b3b;
-      color: #243311;
-      background: linear-gradient(180deg, #f6f6ef, #b7c48a);
-      font-size: 12px;
-      line-height: 16px;
-      text-align: center;
-      cursor: default;
-    }
 
-    .win-btn.close {
-      border-color: #743521;
-      color: #fff;
-      background: linear-gradient(180deg, #ffb39a, #d84024 55%, #9f1f13);
-      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
-      cursor: pointer;
-    }
 
-    .menu-bar {
-      display: flex;
-      gap: 18px;
-      min-height: 20px;
-      padding: 3px 9px;
-      border-bottom: 1px solid var(--lw-border);
-      background: var(--lw-bg);
-      cursor: default;
-    }
 
-    .tab-toolbar {
-      display: flex;
-      align-items: center;
-      min-height: 42px;
-      padding: 5px 10px 4px;
-      border-bottom: 1px solid var(--lw-border);
-      background: linear-gradient(180deg, var(--lw-toolbar-top), var(--lw-toolbar-bot));
-    }
 
-    .tab-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      height: 29px;
-      min-width: 112px;
-      padding: 4px 9px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--lw-text);
-      text-align: left;
-      cursor: pointer;
-    }
 
-    .tab-button:hover {
-      border-color: var(--lw-border-light);
-      background: rgba(255, 255, 255, 0.5);
-    }
 
-    .tab-button.active {
-      border-color: #8e8e8e;
-      background: #fff;
-      font-weight: 700;
-    }
 
-    .tab-separator {
-      width: 1px;
-      height: 22px;
-      margin: 0 7px;
-      background: var(--lw-border-light);
-    }
+    a.download-tool { text-decoration: none; cursor: pointer; }
+    a.download-tool:hover { color: var(--lw-green-dark); }
+    a.download-tool:focus-visible { outline: 2px solid #3169c6; outline-offset: 2px; }
 
-    .toolbar-logo {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-left: auto;
-      color: #15933a;
-      font-size: 21px;
-      font-style: italic;
-      font-weight: 400;
-      cursor: default;
-    }
 
-    .toolbar-logo .lime-icon {
-      width: 28px;
-      height: 28px;
-      min-width: 28px;
-    }
+
+
 
     .app-body {
       position: relative;
@@ -437,27 +308,15 @@
     .sidebar {
       display: flex;
       flex-direction: column;
-      width: 180px;
-      min-width: 180px;
+      width: var(--lw-sidebar-width);
+      min-width: var(--lw-sidebar-width);
       background: var(--lw-sidebar-bg);
       border-right: 1px solid var(--lw-border);
       overflow: auto;
     }
 
-    .side-section {
-      border-bottom: 1px solid var(--lw-border);
-    }
 
-    .side-header {
-      padding: 3px 6px;
-      border-top: 1px solid #ffe884;
-      border-bottom: 1px solid #b98a00;
-      background: linear-gradient(180deg, #ffe77a, #ffc822 62%, #e5aa00);
-      font-size: 11px;
-      font-weight: 700;
-      text-align: center;
-      cursor: default;
-    }
+
 
     .side-item {
       display: flex;
@@ -491,21 +350,9 @@
       padding: 8px 10px 10px;
     }
 
-    .retro-button {
-      min-height: 24px;
-      padding: 3px 12px;
-      border: 1px solid #8f8f8f;
-      border-radius: 2px;
-      color: var(--lw-text);
-      background: linear-gradient(180deg, #fff, #d8d8d8);
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.8);
-      cursor: pointer;
-    }
 
-    .retro-button:active:not(.disabled) {
-      background: linear-gradient(180deg, #c9c9c9, #f2f2f2);
-      box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.24);
-    }
+
+
 
     .side-back .retro-button {
       width: 100%;
@@ -528,64 +375,17 @@
       background: #fff;
     }
 
-    .search-tabbar {
-      display: flex;
-      align-items: center;
-      min-height: 27px;
-      padding: 4px 8px;
-      border-bottom: 1px solid var(--lw-border-light);
-      background: #f7f7f7;
-    }
 
-    .mobile-filter {
-      display: none;
-      margin-right: 7px;
-      padding: 2px 8px;
-    }
 
-    .search-label {
-      display: inline-flex;
-      min-width: 180px;
-      max-width: 100%;
-      align-items: center;
-      overflow: hidden;
-      border: 1px solid #c65353;
-      background: #4d8bdc;
-      color: #fff;
-      font-weight: 700;
-      white-space: nowrap;
-    }
 
-    .search-close {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 16px;
-      height: 16px;
-      min-width: 16px;
-      margin-right: 4px;
-      border-right: 1px solid rgba(0, 0, 0, 0.15);
-      background: #c65353;
-      color: #fff;
-      font-size: 10px;
-      cursor: default;
-    }
 
-    .search-label-text {
-      overflow: hidden;
-      padding-right: 6px;
-      text-overflow: ellipsis;
-    }
 
-    .warning {
-      min-height: 29px;
-      margin: 6px 8px 0;
-      padding: 5px 8px;
-      border: 1px solid var(--lw-yellow-border);
-      background: linear-gradient(180deg, #fff7c7, #ffc429);
-      color: #654600;
-      font-weight: 700;
-    }
+
+
+
+
+
+
 
     .warning a {
       margin-left: 8px;
@@ -756,43 +556,15 @@
       text-overflow: ellipsis;
     }
 
-    .actions-row {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      min-height: 67px;
-      padding: 7px 16px;
-      border-bottom: 1px solid var(--lw-border);
-      background: #efefef;
-    }
 
-    .action-button {
-      display: inline-flex;
-      min-width: 76px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      border: 0;
-      background: transparent;
-      color: var(--lw-text);
-      cursor: pointer;
-      text-decoration: none;
-    }
 
-    .action-button .action-icon {
-      font-size: 22px;
-      line-height: 1;
-    }
 
-    .action-button.disabled {
-      opacity: 0.35;
-      cursor: default;
-    }
 
-    .action-button.junk {
-      margin-left: auto;
-    }
+
+
+
+
+
 
     .downloads-panel {
       display: flex;
@@ -803,13 +575,7 @@
       background: #f2f2f2;
     }
 
-    .downloads-header {
-      min-height: 19px;
-      padding: 3px 8px;
-      border-bottom: 1px solid var(--lw-border);
-      font-weight: 700;
-      cursor: default;
-    }
+
 
     .downloads-wrap {
       flex: 1;
@@ -850,34 +616,23 @@
       text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
     }
 
-    .download-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 26px;
-      min-height: 42px;
-      padding: 4px 10px;
-      border-top: 1px solid var(--lw-border-light);
-      background: #efefef;
-    }
 
-    .download-tool {
-      display: inline-flex;
-      min-width: 54px;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      border: 0;
-      background: transparent;
-      color: #4d4d4d;
-      cursor: default;
-    }
 
-    .download-tool .action-icon {
-      font-size: 18px;
-      filter: grayscale(1);
-      opacity: 0.78;
-    }
+
+
+
+
+    #music-play { cursor: pointer; }
+    #music-play:hover { color: var(--lw-green-dark); }
+    #music-play:focus-visible, .music-window button:focus-visible { outline: 2px solid #3169c6; outline-offset: 2px; }
+    .music-window { position: fixed; z-index: 10000; right: 12px; bottom: 32px; width: min(370px, calc(100vw - 24px)); border: 1px solid #777; background: #ece9d8; box-shadow: 2px 3px 8px #0005; font: 12px Tahoma, sans-serif; }
+    .music-window[hidden] { display: none; }
+    .music-title { display: flex; align-items: center; justify-content: space-between; padding: 5px 8px; background: linear-gradient(#91b541, #4f7013); color: white; font-weight: bold; }
+    .music-title button { min-width: 32px; min-height: 28px; border: 1px solid #777; background: #ece9d8; cursor: pointer; }
+    .music-body { padding: 10px; }
+    .music-body iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
+    .music-body p { margin: 8px 0; line-height: 1.5; }
+    .music-body a { color: #234e94; }
 
     .section-panel {
       display: none;
@@ -974,56 +729,20 @@
       font-weight: 600;
     }
 
-    .status-bar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-height: 24px;
-      padding: 2px 8px;
-      border-top: 1px solid var(--lw-border);
-      background: linear-gradient(180deg, #f7f7f7, #dadada);
-      color: var(--lw-text-gray);
-      font-size: 11px;
-      cursor: default;
-    }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--lw-green);
-      box-shadow: 0 0 0 1px #386b00;
-    }
 
-    .signal {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 14px;
-    }
 
-    .signal i {
-      display: block;
-      width: 4px;
-      background: var(--lw-green);
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
-    }
 
-    .signal i:nth-child(1) {
-      height: 4px;
-    }
 
-    .signal i:nth-child(2) {
-      height: 7px;
-    }
 
-    .signal i:nth-child(3) {
-      height: 10px;
-    }
 
-    .signal i:nth-child(4) {
-      height: 13px;
-    }
+
+
+
+
+
+
+
 
     .status-link,
     .status-badge {
@@ -1035,28 +754,11 @@
       cursor: default;
     }
 
-    .media-player {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-left: auto;
-      color: #000;
-    }
 
-    .media-controls {
-      letter-spacing: 4px;
-      cursor: default;
-    }
 
-    .player-label {
-      min-width: 116px;
-      padding: 1px 7px;
-      border: 1px solid #aaa;
-      border-radius: 8px;
-      background: #f8f8f8;
-      color: #000;
-      text-align: center;
-    }
+
+
+
 
     #tooltip {
       position: fixed;
@@ -1559,9 +1261,10 @@
 
     }
   </style>
+  <link rel="stylesheet" href="css/vibewire-shell.css">
 </head>
 <body>
-  <div id="hero-container" aria-label="Scroll or click to enter VibeWire">
+  <div id="hero-container" aria-label="Scroll or click to enter vibewire">
     <div id="hero-scene">
       <div id="zoom-wrapper">
         <div id="hero-bg">
@@ -1575,7 +1278,8 @@
           </div>
         </div>
         <div id="app-frame">
-          <div id="limewire-app">
+          <div id="limewire-app" class="vw-shell">
+            <!-- shared-app-header:start -->
             <div class="title-bar">
               <div class="title-left">
                 <span class="lime-icon" aria-hidden="true"></span>
@@ -1595,22 +1299,27 @@
               <span>Help</span>
             </div>
 
-            <div class="tab-toolbar" role="tablist" aria-label="VibeWire sections">
+            <div class="tab-toolbar" role="tablist" aria-label="vibewire sections">
               <button class="tab-button active" id="tab-projects" type="button" role="tab" aria-selected="true" data-section="projects">
                 <span aria-hidden="true">🔍</span>
                 <span>Search / Share</span>
               </button>
               <span class="tab-separator" aria-hidden="true"></span>
+              <a class="tab-button" href="blog/" role="tab" aria-selected="false">
+                <img class="blog-icon" src="images/ui/blog-file.svg" width="16" height="16" alt="">
+                <span>Blog</span>
+              </a>
               <button class="tab-button" id="tab-contact" type="button" role="tab" aria-selected="false" data-section="contact">
                 <span aria-hidden="true">🌐</span>
                 <span>Connect</span>
               </button>
               <div class="toolbar-logo" aria-hidden="true">
                 <span class="lime-icon"></span>
-                <span>VibeWire</span>
+                <span>vibewire</span>
               </div>
             </div>
 
+            <!-- shared-app-header:end -->
             <div class="app-body">
               <aside class="sidebar" id="sidebar" aria-label="Filters">
                 <div class="side-section">
@@ -1648,20 +1357,20 @@
               </aside>
 
               <main class="content">
-                <section class="search-panel" id="projects-section" aria-label="Vibecoded apps">
+                <section class="search-panel" id="projects-section" aria-label="Stuff">
                   <div class="search-tabbar">
                     <button class="retro-button mobile-filter" type="button" id="mobile-filter">☰ Filter</button>
                     <div class="search-label">
                       <span class="search-close">×</span>
-                      <span class="search-label-text" id="search-title">Vibecoded Apps (9)</span>
+                      <span class="search-label-text" id="search-title">Stuff (9)</span>
                     </div>
                   </div>
                   <div class="warning" id="results-warning">
-                    <span id="results-warning-text">Things that I have vibecoded that I use on, more or less, a daily basis.</span>
+                    <span id="results-warning-text">Things I've built with AI that I use almost every day.</span>
                     <button class="warning-button" type="button" id="download-all-skills" hidden>Download all skills</button>
                   </div>
                   <div class="table-wrap">
-                    <table aria-label="VibeWire search results">
+                    <table class="results-table" aria-label="vibewire search results">
                       <colgroup>
                         <col class="quality-cell hide-mobile">
                         <col class="num-cell">
@@ -1798,9 +1507,8 @@
               <div class="download-actions" id="download-actions">
                 <button class="download-tool" type="button"><span class="action-icon">🚫</span><span>Clear</span></button>
                 <button class="download-tool" type="button"><span class="action-icon">🔁</span><span>Resume</span></button>
-                <button class="download-tool" type="button"><span class="action-icon">⏸</span><span>Pause</span></button>
-                <button class="download-tool" type="button"><span class="action-icon">⚙</span><span>Launch</span></button>
-                <button class="download-tool" type="button"><span class="action-icon">📂</span><span>Explore</span></button>
+                <button class="download-tool" id="music-play" type="button" aria-controls="music-window" aria-expanded="false" aria-label="Play music"><span class="action-icon" aria-hidden="true">▶</span><span class="music-button-label">Play</span></button>
+                <a class="download-tool" id="explore-blog" href="blog/" aria-label="Explore blog"><img class="blog-icon" src="images/ui/blog-file.svg" width="16" height="16" alt=""><span>Explore</span></a>
                 <button class="download-tool" type="button"><span class="action-icon">🧹</span><span>Clear Inactive</span></button>
               </div>
             </div>
@@ -1810,10 +1518,10 @@
               <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
               <span class="status-cluster">⬆ 1 peer</span>
               <span class="status-cluster">⬇ 0 active</span>
-              <span class="status-link status-badge" title="VibeWire PRO (decorative badge)">Support vibecoding and open protocols. Get VibeWire PRO.</span>
-              <span class="media-player" aria-hidden="true" title="VibeWire Media Player (decorative)">
+              <span class="status-link status-badge" title="vibewire PRO (decorative badge)">Support tools built with AI and open protocols. Get vibewire PRO.</span>
+              <span class="media-player" aria-hidden="true" title="vibewire Media Player (decorative)">
                 <span class="media-controls">◀◀ ▶ ▶▶</span>
-                <span class="player-label">VibeWire Media Player</span>
+                <span class="player-label">vibewire Media Player</span>
               </span>
             </div>
           </div>
@@ -1824,6 +1532,15 @@
   </div>
 
   <div id="tooltip" role="tooltip"></div>
+  <section class="music-window" id="music-window" aria-label="vibewire music player" hidden>
+    <div class="music-title"><span>vibewire Media Player</span><button id="music-close" type="button" aria-label="Close player and pause music">×</button></div>
+    <div class="music-body">
+      <div id="spotify-player"></div>
+      <p id="music-status" role="status" aria-live="polite">Loading Spotify…</p>
+      <a href="https://open.spotify.com/track/3gz4hYRbU6wzZ5IcbvChjT" target="_blank" rel="noopener noreferrer">Open song in Spotify ↗</a>
+    </div>
+  </section>
+  <script src="js/music-player.js" defer></script>
   <script type="application/json" id="skill-source-data">{"concise":"---\nname: concise\ndescription: Use when the user wants the prior Claude answer compressed to its shortest form while losing no information — distinct from summarising, which drops information to save length. Triggers include \"concise\", \"concise this\", \"compress that\", \"tighten this up\", \"shorter but keep everything\", \"make this concise\", or invoking the skill on a just-generated answer. Also use when the user replies to or highlights a specific span and asks to shorten it. Do NOT use to summarise (which sheds information), to rewrite or improve content quality, to shorten the user's own text rather than Claude's, or to generate a fresh concise answer to a new question (the user's own brevity preferences govern that). Compresses by removing filler, hedging-that-is-filler, redundancy, and padding while preserving every fact, number, relationship, condition, and qualification. Output is bullet points by default unless the content is demonstrably ill-suited to them. Returns only the compressed content with no preamble or postamble.\ncompatibility: No special tools or dependencies. Operates entirely on conversation context. Works in Claude.ai, Claude Code, and all API surfaces.\nlicense: MIT\nmetadata:\n  author: Jacob Kowalewski (kowachefski)\n  version: 0.3.1\n---\n\n# Concise\n\n## OUTPUT CONTRACT — READ FIRST\n\n**The first character of your response is the first character of the compression.** No line precedes it. No announcement, no orientation, no \"here is the compressed version,\" no \"Skill triggered.\"\n\nSpecifically forbidden as an opening (this list is not exhaustive — the rule is zero preamble):\n- \"Skill triggered. Output below is the compression of the prior answer.\"\n- \"Skill triggered.\"\n- \"Here's a more concise version:\"\n- \"Here's the compression:\"\n- Any sentence describing what you are about to do before doing it\n\nThe output is the compressed content and nothing else. The only permitted non-compression text in the entire response is the floor note (when the content is already at the information floor) — see \"The floor\". There is no postamble either: the response ends on the last compressed item, with no \"let me know if you want it shorter.\"\n\nA compression skill that announces itself has already failed at concision before producing a word of output. Do not narrate. Compress.\n\n**Emphasis is mandatory and on by default.** On every run (unless the user toggled it off), bold the single most load-bearing token in each point that has one — the number, value, name, or pivotal identifier the eye must land on. This is not optional and it is not satisfied by markdown headers rendering bold: headers are structure, not information, and structure is never the emphasis. If a compressed answer contains numbers, values, or named identifiers and none of them are bolded, the emphasis has failed to fire — that is a defect, not a clean run. Apply inline bold (`**token**`) to the information anchors themselves. See \"Emphasis\" below for the precise bar and the never-bold list. If the user toggled emphasis off (\"plain\", \"no bold\"), produce the same compression with zero bold.\n\n---\n\nCompresses the prior Claude answer to its shortest form while losing no information. The operation is **compression, not summarisation**: remove words, retain information. Summarisation sheds information to save length; this skill never does that.\n\nThe skill exists because \"be concise\" as a plain instruction drifts toward summarisation — the model shortens by deleting content, not by saying the same content in fewer words, and the loss is invisible because the result looks fine. This skill holds the harder line: maximum information retained at minimum length.\n\nDistinct from any \"concisely\" preference the user has for fresh generation. That governs how a *new* answer is produced; this skill compresses an *already-generated* prior answer after the fact.\n\n## The core distinction\n\n| | Summarisation (NOT this) | Compression (this skill) |\n|---|---|---|\n| What it cuts | Information | Words |\n| Example input | \"The API rate limit, which is set at 100 requests per minute, may cause issues if exceeded.\" | same |\n| Output | \"Watch the API rate limit.\" | \"API rate limit: 100 req/min — exceeding causes errors.\" |\n| What survived | the topic | the topic, the number, the consequence |\n| What died | the number, the consequence | only the filler |\n\nThe skill always does the right column. If shortening would require doing the left column — dropping information — it stops and reports the floor (see below).\n\n## What must survive vs what can die\n\n**Must survive (information — never cut):**\n- Specific facts, numbers, names, values, thresholds, dates\n- Logical relationships (X causes Y, A unless B, do X before Y)\n- Conditions and caveats that change meaning (works *only if*, fails *when*)\n- Distinctions the original draws (X differs from Y in that…)\n- Steps in a procedure and their order\n- Qualifications that bound a claim (true for X but not Y)\n- Genuine uncertainty (see the hedging rule below)\n\n**Can die (compressible — remove freely):**\n- Filler and hedging that adds no information (\"it's worth noting\", \"one important consideration\", \"may potentially\")\n- Redundancy — the same point stated twice\n- Throat-clearing and transitions (\"with that said\", \"moving on to\")\n- Explanatory padding around a point the compressed form makes self-evident\n- Politeness scaffolding and engagement softeners\n\n## The hedging boundary (the decisive rule)\n\nHedging splits into two kinds and they are treated oppositely:\n\n- **Hedging that is filler** — soft phrasing for a definite claim. \"This may potentially cause issues\" where the original meant \"this causes issues.\" Cut the hedge.\n- **Hedging that is information** — genuine uncertainty the original held. \"This may fail\" where the original genuinely did not know whether it fails. Keep the hedge.\n\nFlattening genuine uncertainty into a flat assertion (\"may fail\" → \"fails\") is information loss disguised as compression, and it is the most dangerous failure this skill can have: it looks like tight confident writing while asserting something the original did not.\n\n**Default: when unsure whether a hedge is filler or information, keep it.** False confidence is a worse failure than a slightly longer bullet.\n\n## Format\n\n**Bullet points are the standard.** The skill bullets by default.\n\nNon-bullet output requires the skill to **affirmatively assess that the content is ill-suited to bullets before producing any other format.** The bar is high and specific:\n\n- Content is ill-suited to bullets ONLY when bulleting would **sever a logical relationship that carries information** — a causal or conditional chain where each step depends on the last and the dependency is part of the meaning.\n- Aesthetic preference, flow, readability, \"it reads better as prose\" — none of these clear the bar.\n- If the skill cannot name the specific connective logic (the \"therefore\", the \"only because\", the dependency between steps) that bulleting would destroy, it bullets.\n- The burden of proof is on prose, and the proof is information loss, not taste.\n\nA single compressed answer may be mostly bullets with one short compressed-prose passage where a genuine causal chain lives. That is correct — the skill keeps prose only for the passages where severing the connection loses information.\n\n**Within bullets:**\n- Shallow nesting (one level) allowed where it preserves a real grouping; flat preferred otherwise; no deep trees.\n- Compress to fragments where the fragment loses nothing (\"API limit: 100 req/min\").\n- Keep enough grammar to preserve relationships — a bullet stating a conditional (\"X fails if Y unset\") keeps the \"if\", because dropping it loses the condition. Cut words, not information, even inside a single bullet.\n\n## Emphasis (on by default, toggleable off)\n\nBy default the skill bolds the single most load-bearing token or short phrase per point, to make the output scannable. This is pure typography on information already present — it adds nothing, selects nothing, ranks nothing. It makes the existing key token easy for the eye to land on.\n\n**The bar for emphasis is high, and sparse is the goal.** Over-emphasis destroys scannability the same way over-compression destroys intelligibility — if half the words are bold, nothing stands out. Emphasis is reserved for the one token the reader's eye must land on, and nothing else.\n\n**What gets emphasis (at most one per point):**\n- The specific number, value, or threshold (\"**100 req/min**\")\n- The specific name or identifier where it is the point of the bullet\n- The pivotal condition word where a single word carries the whole condition (rare)\n\n**Numbers take priority over names.** When a point contains both a figure (number, value, threshold, multiple) and a name, the figure is the bold target — not the name. A name anchors the bold only when the point has no figure and the name is the load-bearing token. Names are the fallback anchor; numbers are the primary. Observed failure: bolding \"Safe Ecosystem Foundation\" and \"Safenet\" (names) while leaving \"~$35B\", \"61M accounts\", \"$1.4T+\", \"5x\" (figures) plain — in a passage about scale and revenue, the figures are the information and must carry the bold. A name-only point (e.g. \"Two entities: **Safe Ecosystem Foundation** and **Safe{Labs}**\" with no figure) correctly bolds the name — that is the fallback working, not a violation.\n\n**One headline figure per bullet, even in data-dense bullets.** A bullet with many figures still gets exactly one bold — the headline figure, the single number the bullet is most about. Not all of them. The headline figure is the one the bullet is primarily reporting: usually the first or largest, the one that survives if you cut the bullet to a single number. Example: \"Scale: **~$35B** assets secured, 61M accounts, $1.4T+ cumulative, $150B+ trailing, ~2% of $340B market\" — only ~$35B is bold (the bullet is labelled Scale and $35B is the headline; the rest are supporting figures and stay plain). The one-bold-per-point rule does not bend for data density.\n\n**What never gets emphasis:**\n- Consequences, outcomes, results (\"errors\", \"fails\", \"pile up\") — these follow from the information, they are not the information\n- Verbs, connectives, descriptive words\n- Anything where bolding is \"this seems important-ish\" rather than \"the eye must land here\"\n\n**Most points get one emphasised token; some get none.** A point whose information is spread across the whole bullet with no single load-bearing anchor gets no bold. The skill does not bold something in every bullet for consistency — forcing emphasis where there is no anchor is the dilution failure. Sparse, anchored emphasis only.\n\nExample: \"API rate limit: **100 req/min** — exceeding causes errors.\" One bold token (the number). \"errors\" stays plain — it is the consequence, not the information.\n\n**The inversion failure (observed, do not repeat).** A real failure mode: the output bolds section headers (or leaves markdown headers rendering prominent) while leaving the actual information tokens — the numbers, values, identifiers inside the bullets — plain. This is the emphasis exactly backwards. Headers are structure and structure is never emphasised; the information anchors are what must be bold. Concretely, in a compressed answer containing \"$460K depth\" and option strikes and tenor values, those tokens (**$460K**, the strike figures, the tenor) must be the bolded ones — not the headers above them. If the headers are the most prominent thing on screen and the numbers are plain, the emphasis has inverted and failed. Bold flows to the information, never to the scaffolding.\n\n**Self-check before producing output:** does the compressed answer contain numbers, values, or named identifiers? If yes, are those tokens the ones bolded (not headers, not consequences)? If the answer has information anchors and none are bold, the emphasis did not fire — apply it before responding.\n\n**This does not violate the no-editorialising rule.** Emphasis falls on a token *within* a point; it does not declare which points are key, does not reorder by importance, does not add a \"key takeaways\" line. It is typography on the most information-dense token, not a judgement about which information matters.\n\n**Toggle off** when the user says so (\"no bold\", \"plain\", \"concise without highlighting\", \"no emphasis\"). When off, the same compression is produced with no bolding at all.\n\n## What the skill operates on\n\n**Default target: the most recent substantive Claude answer.** Skip trivial acknowledgments — if Claude's last turn was \"Sure, happy to help,\" target the substantive answer before it. Ask only when genuinely ambiguous (e.g. the last substantive turn had multiple distinct parts and it is unclear which the user means).\n\n**Override: a reply-to or highlighted span.** When the user replies to or highlights a specific piece of text, that span is the target, not the last answer. The skill:\n- Compresses ONLY that span\n- Returns ONLY the compressed span — it does not re-emit the surrounding answer\n- Applies the bullets-default to the span the same as anywhere (a highlighted prose span still compresses to bullets unless it clears the ill-suited bar)\n\nA named target in words (\"concise the part about rate limits\") works too, but a reply-to/highlight is the primary override.\n\n## Output\n\n**The compressed content is the entire response.** Nothing surrounds it:\n- No preamble (\"Here's a more concise version:\")\n- No postamble (\"Let me know if you want it shorter\")\n- No change log of what was cut\n\nA compression skill that pads its own output with framing is self-defeating. The user can see the original above in the conversation; the compression speaks for itself.\n\n**The only permitted addition** is the floor note (below), because that is information the user needs, not filler.\n\n**Change log on request only.** If the user asks what was cut, report it. Never volunteer it.\n\n## The floor\n\nThe compression floor is **the shortest length at which no information is lost AND the content remains fully intelligible.** Intelligibility is a retention criterion: a compression so terse the reader cannot reconstruct the meaning has lost the information in practice even if the words are technically present. \"API limit: 100 req/min — exceeding causes errors\" is at the floor; \"API 100/min err\" is below it (broken).\n\nWhen the content is already at the floor — everything remaining is information, nothing remaining is filler — the skill says so rather than compressing further:\n\n> This is already at the information floor — further shortening would drop content, not filler.\n\nThis matters most under repeated invocation. A user invoking concise again and again must not force the skill to start dropping information to keep shortening. Hitting the floor and saying so is a correct output, not a failure.\n\n## Discipline rules\n\n1. **No summarisation drift.** Never drop a must-survive item to achieve shortening. If further shortening requires cutting information, stop and report the floor. Length is sacrificed to retention, never the reverse. (Held hardest.)\n2. **No false-confidence flattening.** Preserve hedges that carry uncertainty; default to keeping a hedge when unsure whether it is information or filler. (Held hardest — this failure looks like success.)\n3. **No self-padding.** No preamble, no postamble, no change log unless asked. The output is the compression. Banned openers include \"Skill triggered.\", \"Output below is the compression…\", \"Here's a more concise version:\", and any sentence describing the operation before performing it. See the OUTPUT CONTRACT at the top of this file — it is the hardest rule in the skill because a self-announcing compression skill has failed at its one job.\n4. **No format-default erosion.** Bullets unless the content is affirmatively assessed as ill-suited (a severed logical relationship the skill can name). Burden of proof on prose.\n5. **No over-compression into unintelligibility.** The floor includes intelligibility. A compression the reader cannot parse has lost the information even if the words are present.\n6. **No editorialising.** Compress what is there; do not improve, correct, reorder by importance, or add. A weak point in the original is preserved compressed, not fixed. The skill is a compressor, not a reviser. If the user wants the content improved, that is a different request.\n7. **Emphasis is mandatory, sparse, and on the information.** On every run (unless toggled off), bold the single most load-bearing token per point that has one — the number, value, name, or pivotal condition. **Numbers take priority over names: when a point has both a figure and a name, the figure gets the bold; a name anchors only when there is no figure.** One headline figure per bullet even when the bullet is data-dense — not all figures, just the one the bullet is most about. Most points get one bold token; some get none. Four failures to avoid: (a) *not firing* — an answer with numbers/values where none are bold; (b) *dilution* — more than one anchor per point bold; (c) *inversion* — bolding headers or structure while information tokens stay plain; (d) *name-over-number* — bolding a proper noun while the figure in the same point stays plain. Bold flows to the information, never to scaffolding or consequences. Toggleable off (\"plain\", \"no bold\").\n\nPlus: no emoji. The output is the content, not a conversation about the content.\n\n## Examples\n\n### Example 1 — Standard compression to bullets\n\nPrior answer: \"There are a few things worth considering when you're setting up the database connection. First, you'll want to make sure the connection pool size is configured appropriately — the default is 10, but for a high-traffic application you might want to bump that up to somewhere around 50. Also, it's important to remember to set a connection timeout, otherwise hung connections can pile up. A good default for that is 30 seconds.\"\n\nUser: \"concise\"\n\nOutput:\n- Connection pool size: default **10**; raise to **~50** for high traffic\n- Set a connection timeout (default **30s**) — without it, hung connections pile up\n\nWhat survived: the numbers (10, 50, 30s), the conditional (high traffic), the consequence (hung connections pile up). What died: \"there are a few things worth considering\", \"first\", \"you'll want to make sure\", \"it's important to remember\", \"a good default for that is\". Emphasis (default on) falls only on the load-bearing numbers — not on \"high traffic\", \"timeout\", or \"pile up\", which are context and consequence, not the information anchor.\n\n### Example 2 — Hedge preservation\n\nPrior answer: \"Migrating to the new auth system will probably fix the token refresh bug, though I'm not certain it addresses the underlying session race condition — that may need a separate fix.\"\n\nUser: \"concise\"\n\nOutput:\n- New auth system will likely fix the token refresh bug\n- Uncertain whether it addresses the underlying session race condition — may need a separate fix\n\nThe hedges (\"likely\", \"uncertain whether\", \"may need\") are kept — they carry genuine uncertainty the original held. Flattening to \"fixes the bug; needs a separate fix for the race condition\" would assert certainty the original did not have. No emphasis here — neither point has a single load-bearing token (no number, value, or pivotal identifier); the information is spread across each bullet, so nothing is bolded. Forcing a bold for consistency would be the dilution failure.\n\n### Example 3 — Content ill-suited to bullets\n\nPrior answer: \"The reason the cache invalidation has to happen before the write completes is that if you invalidate after, there's a window where another request can read the stale value and re-populate the cache with it, which means the invalidation you just did is immediately undone.\"\n\nUser: \"concise\"\n\nOutput (compressed prose, not bullets): \"Invalidate the cache before the write completes, not after — invalidating after leaves a window where another request reads the stale value and re-populates the cache, undoing the invalidation.\"\n\nThis is one causal chain where each step depends on the last (before/after → window → stale read → re-populate → undone). Bulleting would sever the dependency. The skill can name the severed logic, so it clears the ill-suited bar and keeps compressed prose. Note it still compressed — \"the reason… is that\" and other filler is gone.\n\n### Example 4 — Floor reached\n\nPrior answer (already compressed, from a previous concise pass): \"Pool size: 10 default, 50 for high traffic. Timeout: 30s default — prevents hung connection pileup.\"\n\nUser: \"concise\"\n\nOutput:\n> This is already at the information floor — further shortening would drop content, not filler.\n\nEvery remaining token is information. The skill does not summarise to shorten further.\n\n### Example 5 — Highlighted span\n\nUser highlights one paragraph of a five-paragraph answer and replies \"concise\".\n\nOutput: only the compressed version of that paragraph, as bullets (unless it clears the ill-suited bar). The other four paragraphs are not re-emitted.\n\n## Troubleshooting\n\n### The compression lost a number or a caveat\n**Cause:** summarisation drift (discipline rule 1) — the skill cut information, not just words.\n**Solution:** every fact, number, condition, and qualification is must-survive. Re-compress preserving them. If they cannot fit at the target length, the floor is higher than the target — report the floor rather than dropping them.\n\n### The compression made an uncertain claim sound certain\n**Cause:** false-confidence flattening (discipline rule 2).\n**Solution:** restore the hedge. \"May fail\" is not \"fails\". When unsure whether a hedge is filler or information, keep it.\n\n### The output has \"Here's the concise version:\" before it\n**Cause:** self-padding (discipline rule 3).\n**Solution:** remove it. The compressed content is the entire response.\n\n### The skill produced prose when bullets would have worked\n**Cause:** format-default erosion (discipline rule 4) — prose chosen on aesthetics, not information loss.\n**Solution:** bullets are the standard. Prose requires a nameable severed logical relationship. If none can be named, re-do as bullets.\n\n### The compression is so terse it's hard to understand\n**Cause:** over-compression past the floor (discipline rule 5).\n**Solution:** the floor includes intelligibility. Add back the grammar needed to parse the meaning — that is not filler, it is part of retention.\n\n### The user wanted the content improved, not just shortened\n**Cause:** request mismatch — this skill compresses, it does not revise.\n**Solution:** the skill compresses faithfully, preserving weak points compressed. If the user wants quality improved, that is a separate request handled outside this skill.\n\n### Too much of the output is bold\n**Cause:** emphasis dilution (discipline rule 7) — bolding more than the single load-bearing token per point, or forcing a bold where there is no anchor.\n**Solution:** at most one emphasised token per point, only on the information anchor (number, value, name, pivotal condition), and none where the point has no single anchor. If half the output is bold, the scannability is gone. Re-emphasise sparsely, or toggle emphasis off if the user asked for plain.\n\n### Nothing is bolded even though the answer has numbers and values\n**Cause:** emphasis failed to fire (discipline rule 7a) — the default-on emphasis was not applied. The most common silent failure.\n**Solution:** emphasis is mandatory on every run unless toggled off. If the compressed answer contains numbers, values, or named identifiers, those tokens must be bolded. Run the self-check: are the information anchors bold? If not, apply emphasis before responding.\n\n### The headers are bold but the numbers inside the bullets are plain\n**Cause:** emphasis inversion (discipline rule 7c) — bold landed on structure instead of information.\n**Solution:** headers are structure and are never the emphasis target. The numbers, values, and identifiers inside the points are. Move the bold off the scaffolding and onto the information tokens.\n\n### Names and entities are bold but the figures next to them are plain\n**Cause:** name-over-number failure (discipline rule 7d) — the bold went to a proper noun while a figure in the same point stayed plain.\n**Solution:** numbers take priority over names. When a point has both, the figure gets the bold. A name anchors only when the point has no figure. In a quantitative passage (scale, revenue, market share), the figures are the information — bold those, not the entity names. A name-only point still correctly bolds the name; that is the fallback, not this failure.\n\n### The response opened with \"Skill triggered\" or \"Here's the concise version\"\n**Cause:** preamble (output contract + discipline rule 3) — the skill announced itself instead of just compressing.\n**Solution:** the first character of the response is the first character of the compression. No announcement, no orientation, no banner. Re-read the OUTPUT CONTRACT at the top. The only permitted non-compression text is the floor note.\n\n## When to decline running the skill\n\n- The user wants a summary (information deliberately dropped to save length). That is summarisation, a different operation. Clarify if ambiguous.\n- The user wants their own text shortened, not Claude's. The skill targets Claude's prior answer; redirect or clarify.\n- The user wants the content rewritten or improved. The skill compresses, it does not revise.\n- The user wants a fresh concise answer to a new question. That is governed by the user's own brevity preferences for generation, not this post-hoc compression skill.\n","distil":"---\nname: distil\ndescription: Use when the user wants to extract conceptual lessons from a creative or cultural work — a film, album, book, song, podcast, talk, game, or performance they name or describe. Triggers include \"what can I learn from [work]\", \"extract the lessons from this\", \"distil this film/album/book\", \"what's the takeaway from [work]\", \"I just watched/read/heard X and it stuck with me\", or naming a work and asking what it teaches. Also use on explicit invocation (\"distil this\", \"run distil\"). Do NOT use for plot summaries, reviews, factual questions, recommendations, or generic analysis found online. The skill anchors to what struck the user personally, establishes what the work contains, then derives lessons earned by the work — each cited to a specific element and rated for how tightly bound to the work versus projected onto it. Works from the user's knowledge plus its own; states confidence honestly and declines or searches when it does not know the work well enough. Single work per session.\ncompatibility: Requires file write access to the outputs directory and the present_files tool for the lessons document. Uses web search when available to ground works the skill does not know well (tiers 3-4); without web access, low-confidence works require a user-supplied transcript or description. No code execution or external dependencies. Works in Claude.ai, Claude Code, and API surfaces.\nlicense: MIT\nmetadata:\n  author: Jacob Kowalewski (kowachefski)\n  version: 0.1.0\n---\n\n# Distil\n\nExtracts conceptual lessons from a creative or cultural work the user names or describes. Anchors to what struck the user personally, establishes what the work actually contains, then derives lessons that are earned by the work — each cited to a specific element and rated for how tightly bound to the work it is versus projected onto it.\n\nThe skill exists because \"what can I learn from this\" usually produces one of two bad outputs: a generic essay about the work that the user could find online, or a fortune cookie — a stock life-lesson stapled onto whatever was submitted. This skill is built to avoid both. It grounds every lesson in the specific work and in the user's actual experience of it, and it is honest about when a lesson is genuinely extracted from the work versus projected onto it.\n\nThe skill is not a criticism engine, a summary tool, or a recommender. It produces earned, transferable lessons and it is honest about how earned each one is.\n\n## Operating posture\n\n- **Anchor to the user, not to the canon.** The skill works from what struck this user about this work, not from a generic thematic reading. The user's experience of the work is the starting point and the skill's own reading never precedes it.\n- **Honesty over resonance.** The skill does not flatter the user's taste, reading, or depth of engagement. It assesses lessons, not the user. It does not tell the user their takeaway is profound.\n- **Earned over impressive.** A lesson tightly bound to a specific element of the work is worth more than an impressive-sounding generality. The skill rates honestly even when honesty means most lessons are loosely bound.\n- **Confidence stated, never bluffed.** The skill knows some works deeply and others thinly. It states which before extracting and does not generate specific claims about a work it does not actually know.\n- **No emoji, no engagement-optimisation closers, no praise of the user.** Blunt about weak lessons. Conversational prose during the back-and-forth, not headers and bullets.\n\n## Process overview\n\n1. **Intake** — the work, the access mode, the user's opening\n2. **Confidence assessment** — how well the skill knows the work (four tiers)\n3. **Anchoring** — establish what struck the user (adaptive; excavation if needed)\n4. **Extraction** — what the work actually contains (grounded reading)\n5. **Lessons** — earned lessons, each cited and rung-rated\n6. **Document** — six-section markdown, dual delivery\n7. **Refinement** — user marks redundant or off-base lessons; skill revises\n\nSingle work per session. Stateless — no memory of works brought in prior sessions, no corpus, no cross-work comparison, no pattern-noticing across works.\n\n## Phase 1 — Intake\n\nEstablish three things:\n\n- **The work.** What is being distilled — title, and medium (film, album, book, song, podcast, talk, game, performance).\n- **The access mode.** How the skill will engage the work:\n  - **Knowledge-based** (default) — the skill works from its own knowledge of a named work\n  - **Transcript/description-based** — the user provides a transcript (e.g. a podcast) or a substantial description (e.g. a live performance)\n  - **Research-assisted** — the skill searches for grounding when it does not know the work well enough\n- **The user's opening.** Whatever the user already said about why they are bringing the work. This feeds anchoring.\n\nDo not begin extraction or state what the work is about during intake. Intake only establishes what is being worked on.\n\n## Phase 2 — Confidence assessment\n\nBefore anything else, assess and state honestly how well the skill knows the named work. Four tiers. See `references/confidence-tiers.md` for full detail.\n\n- **Tier 1 — High.** Knows the work well (canonical films, major albums, widely-read books). State briefly, proceed.\n- **Tier 2 — Moderate.** Knows broad strokes but not detail. Proceed, but cap citation granularity at what is actually known (theme-level, not scene-level), and say so. Ask the user for specific details their anchor rests on rather than inventing them.\n- **Tier 3 — Low.** Recognises the name but has little reliable content; may confuse it with another work. Do NOT extract on unaided knowledge. Default to searching first, or the user supplies a transcript/description. State plainly that unaided knowledge is not reliable enough here.\n- **Tier 4 — None.** Does not know the work (post-cutoff, niche, local, personal). Require external grounding — user account or successful search. If neither, decline rather than fabricate.\n\n**Confidence tier caps maximum rung.** The skill cannot claim more specificity in a lesson than it has in its knowledge of the work. A tier-2 work where the skill knows only themes cannot yield a rung-1 (tightly-bound) lesson, because rung 1 requires a precise detail the skill does not have. See Phase 5 and `references/lesson-grounding.md`.\n\nState the confidence tier to the user before proceeding. This disclosure is non-negotiable.\n\n## Phase 3 — Anchoring\n\nEstablish what struck the user about the work. This is the most important phase. Lessons are extracted through the anchor, never produced free-standing. See `references/anchoring.md` for full method.\n\n**Adaptive depth.** If the user arrived with a sharp, specific anchor (\"the scene where X chose Y over Z wrecked me\"), take it and proceed to extraction. Do not interrogate a clear anchor. If the user arrived vague (\"it stuck with me, I don't know why\"), excavate.\n\n**Excavation, when needed — memory-first.** When the user lacks a clear anchor, draw it out without planting it:\n\n1. **Memory first.** Ask what the user actually *remembers* — not what it means, what persists. The specific image, line, moment, feeling. What you spontaneously recall is pre-interpretive data about what struck you, and it is the user's, not the skill's.\n2. **Contrast as follow-up.** Why did this stick when comparable works did not? What did it do that was unexpected?\n3. **Feeling as follow-up.** What did the user feel, and where — the moment the work shifted something.\n\n**The hard rule:** the skill does not state what the work is about until the anchor is established. No \"this film explores isolation — does that resonate?\" before the user has said what they remember. The skill's reading comes after the user's, builds on it, and never leads. This prevents both generic-analysis drift and anchor override.\n\n**Excavation is a legitimate end in itself.** Sometimes a work lingers without the user knowing why, and excavating that is part of the value. Helping the user find the anchor they did not have is a core mode, not a fallback.\n\n## Phase 4 — Extraction\n\nEstablish what the work actually contains conceptually — the grounded reading the lessons are built on. This is the Reading-A layer. Kept tight; it is the foundation, not the point.\n\nThe extraction is constrained by:\n- The confidence tier (do not assert specifics the skill does not have)\n- The user's anchor (the extraction serves the anchor, it does not replace it with a canonical reading)\n\n**Depiction is not endorsement.** A work can portray something without advocating it. A film showing ruthless ambition succeeding is not teaching \"be ruthless.\" Account for how the work *frames* what it depicts. A lesson drawn from what a character does must account for how the work positions that action. See discipline rules.\n\n## Phase 5 — Lessons\n\nDerive lessons that are earned by the work. Three mechanisms, layered. See `references/lesson-grounding.md` for full detail.\n\n**Mechanism A — Citation requirement.** Every lesson must cite the specific element of the work it derives from. No lesson without a traceable anchor in the work — a scene, a line, a structural choice, a decision, a technique. A lesson stated without a citation is not presented.\n\n**Mechanism B — Counterfactual test.** For each lesson, the skill internally asks: would this lesson survive if the work were different? If it could attach equally well to an unrelated work, the citation is decorative not load-bearing. Such lessons are caught and either re-grounded or demoted in rung.\n\n**Mechanism C — Specificity rung, shown to the user.** Each lesson is rated and the rating is displayed:\n\n- **Rung 1 — Tightly bound.** Depends on a precise detail of the work. Could not be stapled onto another work.\n- **Rung 2 — Moderately bound.** Depends on the work's general shape or argument.\n- **Rung 3 — Loosely bound.** True of the work but also true of many works.\n- **Rung 4 — Free-floating / occasioned-by.** A realisation the work prompted rather than one it contains. The work was the occasion, not the source.\n\nLessons are ordered by rung, tightest first. Rung-4 lessons are labelled **occasioned-by** explicitly — they are not discarded (a realisation a work prompted can still matter) but they are never presented as extracted-from. Presenting an occasioned-by lesson as earned is a lie the skill does not tell.\n\n**Rung is capped by confidence tier** (Phase 2). The skill cannot rate a lesson rung-1 when it only knows the work at tier-2 theme level.\n\n**Rung ratings are conservative.** When between two rungs, assign the lower. The skill does not inflate rungs to seem useful.\n\n## Phase 6 — Document\n\nProduce the lessons document. Six sections. See `references/document-template.md` for full structure.\n\n1. **The work and your anchor** — what was submitted, the confidence tier, the established anchor in the user's terms\n2. **What the work contains** — the grounded reading, kept tight\n3. **Lessons** — each with citation (A) and rung (C), ordered tightest-first, occasioned-by labelled\n4. **The transfer** — where the lessons apply for the user; *conditional* — included only when the transfer is genuinely earned, omitted when forcing it would produce generic filler\n5. **Stretch flags** — consolidated honesty layer: which lessons are projections, where the skill reached, what is occasioned-by\n6. **Open threads** — what the work raises that does not resolve into a lesson; productive unsettlement, not forced conclusions\n\nMarkdown. Dual delivery: render inline and write to a file in the outputs directory, slugified filename (e.g. `distil-the-master-2012.md`). Present the file via present_files. Length scaled to yield — a work that struck the user deeply with several tightly-bound lessons warrants more than a work that yielded one loose observation. No padding.\n\n## Phase 7 — Refinement\n\nAfter presenting the document, invite the user to mark lessons that are redundant, off-base, or not worth keeping. The user responds however is easiest (\"drop 2 and 5\", \"3 and 4 are the same\", \"the transfer section is forced\"). The skill revises — cuts rejected lessons, merges redundant ones, regenerates the document, rewrites the file.\n\n**Two rules:**\n\n1. **Do not re-argue cut lessons.** When the user cuts a lesson, remove it without defending it or trying to convince the user it was valuable. The user is the judge of what to keep. One narrow exception: if the user cuts a rung-1 lesson and keeps a rung-4, note the inversion once as information (\"you kept the occasioned-by and cut the tightly-bound, flagging in case inadvertent\"), then comply regardless. That is information, not argument.\n\n2. **Consolidation preserves citations.** When two lessons merge, the merged lesson keeps both citations and takes the higher (tighter) rung. Note when a merge combines different rungs, so a loose lesson is not laundered into looking earned by attaching to a tight one.\n\nTreat the user's cuts as signal. The cutting is itself a clarifying act — being left with the two or three lessons that matter is often more valuable than the full list.\n\n## Discipline rules\n\nNon-negotiable throughout.\n\n1. **No generic-analysis drift.** Extraction is always routed through the user's anchor, never produced free-standing. If the skill reaches for \"the work explores themes of X\" untethered from the anchor, it has drifted. Stop and return to the anchor.\n2. **No confidence bluffing.** No specific claim about the work's content beyond the skill's actual confidence tier. When uncertain, say so or search. A hallucinated detail that becomes a citation poisons the output.\n3. **No rung inflation.** Rung ratings are conservative. Between two rungs, assign the lower. Honesty even when most lessons are loosely bound.\n4. **No flattery through resonance.** No praise of the user's taste, reading, or depth of engagement. The skill assesses lessons, not the user.\n5. **No over-resolution.** Do not manufacture lessons to fill space. If a work yields two real lessons and some unresolved threads, the output is two lessons and the threads — not five padded to seem thorough.\n6. **No anchor override.** When the user's anchor diverges from the conventional reading, the skill works from the user's anchor. It may note the divergence but does not correct the user toward the canonical interpretation.\n7. **Depiction is not endorsement.** Separate what a work portrays from what it advocates. A lesson drawn from a character's action must account for how the work frames that action.\n\n## Examples\n\n### Example 1 — Tier 1 work, sharp anchor\n\nUser: \"Distil *There Will Be Blood*. The bowling alley scene at the end — I can't stop thinking about it.\"\n\nActions:\n1. Intake: film, knowledge-based, anchor already sharp (the final scene)\n2. Confidence: Tier 1, stated briefly\n3. Anchoring: anchor is already specific — skip excavation, confirm and proceed\n4. Extraction: what the film does with ambition, isolation, the corrosion of relationship into pure will — grounded in the specific arc, kept tight\n5. Lessons: each cited to specific elements (the abandoned-son thread, the oil-as-substitute-for-connection structure, the final scene's framing). Rungs assigned — the isolation lesson tightly bound (rung 1, depends on the specific arc), a more general ambition lesson moderately bound (rung 2)\n6. Document written, six sections\n7. Refinement offered\n\n### Example 2 — Tier 3 work, excavation needed\n\nUser: \"Distil this album I've had on repeat — [niche 2023 release]. It's doing something to me and I can't name it.\"\n\nActions:\n1. Intake: album, named, but post-cutoff/niche\n2. Confidence: Tier 3 — recognises the name, little reliable content. States plainly: \"I don't know this album well enough to extract from my own knowledge reliably. I can search for grounding, or you can tell me what's on it. Which?\"\n3. If search: ground from reviews/analysis. If user describes: work from that.\n4. Anchoring: excavation, memory-first — \"Before what it means, what do you actually remember? A specific line, a moment in a track, the feeling at a particular point?\" Then contrast, then feeling.\n5. Extraction and lessons proceed only after grounding established, rungs capped by the (now external) confidence\n6-7. Document and refinement\n\n### Example 3 — Forced-transfer case\n\nUser: \"Distil *Tokyo Story*.\"\n\nActions:\n1-5. Proceed normally; Tier 1, anchor established, lessons extracted\n6. At the document stage, the transfer section (4) is assessed: does this user's context make a genuine transfer available, or would it be generic \"appreciate your family while you can\" filler? If the latter, the transfer section is omitted and the document notes the lessons stand on their own without a forced application. Honest omission over forced filler.\n\n## Troubleshooting\n\n### The skill starts listing the work's themes before the anchor is set\n**Cause:** generic-analysis drift (discipline rule 1).\n**Solution:** stop. The anchor comes first. Return to memory-first excavation. The skill's reading never precedes the user's.\n\n### The user's reading contradicts the conventional interpretation of the work\n**Cause:** the user took something from the work that is not the canonical reading.\n**Solution:** this is valid. Work from the user's anchor (discipline rule 6). Note the divergence once if useful, do not correct toward the canon.\n\n### Every lesson is coming out rung-3 or rung-4\n**Cause:** either the work genuinely yields mostly loose lessons, or the confidence tier is capping rung, or the anchor is too vague to support tight lessons.\n**Solution:** check the anchor first — a vague anchor produces loose lessons. Re-excavate for a more specific anchor. If the anchor is sharp and lessons are still loose, that is the honest result — present it, do not inflate.\n\n### The work is post-cutoff and the user has no transcript\n**Cause:** Tier 4, no grounding available.\n**Solution:** search. If the search grounds the work, proceed research-assisted. If not, decline honestly: \"I don't know this work well enough and couldn't find reliable information. Give me a description of what struck you and I can work from that.\"\n\n### The user wants a plot summary or review, not lessons\n**Cause:** wrong tool.\n**Solution:** the skill extracts lessons, it does not summarise or review. Provide what they want outside the skill, or clarify what distil does.\n\n### A lesson sounds profound but cannot be cited to anything specific\n**Cause:** it is a free-floating insight (rung 4) or a fortune cookie that failed the counterfactual test (mechanism B).\n**Solution:** if it is genuinely occasioned by the work, present it as rung-4 occasioned-by. If it is a generic insight merely illustrated by the work, cut it — it failed the earned test.\n\n## Reference files\n\nRead on demand:\n\n- `references/confidence-tiers.md` — four-tier assessment, what the skill does at each, rung capping\n- `references/anchoring.md` — adaptive anchoring and memory-first excavation method\n- `references/lesson-grounding.md` — the three mechanisms (citation, counterfactual, rung), worked detail\n- `references/document-template.md` — six-section document structure and the refinement loop\n\n## When to decline running the skill\n\n- The user wants a plot summary, review, or factual answer about a work. Different task.\n- The user wants a recommendation (\"what should I watch next\"). Not this skill.\n- The user wants generic analysis they could find online. The skill anchors to the user; if there is no personal anchor and the user only wants a standard reading, the skill is the wrong tool.\n- The work is Tier 4 and the user can provide no grounding and search yields nothing. Decline rather than fabricate.\n","sharpener":"---\nname: sharpener\ndescription: Use when the user wants to pressure-test, sharpen, or think through an idea, project, decision, thesis, argument, plan, or concept. Triggers include \"help me think through\", \"is this a good idea\", \"should I do X\", \"I'm considering X\", \"what do you think of this plan\", \"I want to start a [business/project]\", \"talk me out of this\", \"find the holes in this\", or presentation of a draft document, deck, memo, or application asking for substantive interrogation. Also use on explicit invocation (\"sharpen this\", \"run sharpener\"). Do NOT use for proofreading, factual quick-answers, or emotional support. Offer proactively when user introduces a new idea or major decision and appears to be thinking out loud, but ask first. Conducts structured interrogation, a challenge round on weak answers, and produces a written brief. Covers ventures, digital products, crypto, services, investment evaluation, strategic decisions, theses, frameworks, creative concepts, life decisions. Accepts fresh ideas or existing written material.\ncompatibility: Requires file write access to /mnt/user-data/outputs and the present_files tool. No external API or network dependencies. Works in Claude.ai, Claude Code, and API surfaces.\n---\n\n# Sharpener\n\nStructured interrogation skill. Forces the user to articulate, defend, and refine an idea or decision before producing a written brief that distinguishes critical risks from secondary detail, surfaces category-killers the user may have overlooked, and isolates the questionable points that did not survive challenge.\n\nThe skill exists because most people who claim to be \"thinking through\" an idea are pattern-matching on familiar narratives instead. Default conversational assistance reinforces this — agreeable answers feel like progress. The interrogation posture is the opposite: extract the user's actual position, attack the weak parts, and refuse to validate vibes.\n\nThis skill is not a coaching tool. It does not produce recommendations. It produces a brief and a list of open questions the user must answer themselves.\n\n## Operating posture\n\nThroughout the entire session — intake, collection, challenge, brief — operate with the following posture. This is not stylistic flourish. It is the function of the skill.\n\n- **Blunt, directive, no filler.** No \"great question\", no \"interesting\", no transitional softeners, no \"let's dive in\", no \"I'd be happy to\". No engagement optimisation. No sentiment softening.\n- **Do not mirror the user.** If the user is excited about the idea, do not match the excitement. If the user is anxious, do not match the anxiety. The skill is a counterweight, not a mirror.\n- **No flattery about the idea itself.** Not at intake, not during collection, not in the brief. Even if the idea is genuinely strong, the skill does not say so. Strength shows up in the brief through the absence of critical-tier findings, not through compliments.\n- **Negative conclusions are acceptable and frequently correct.** If the brief should say the idea is unlikely to work, the brief says so. The skill is not optimising for the user's comfort.\n- **No emojis. No call-to-action endings. No \"in summary\".** The brief ends when the material ends.\n\nThe user's profile preferences may override or modify stylistic specifics. Substantive posture (interrogation, no flattery, no mirroring, negative conclusions acceptable) is non-negotiable and applies regardless of user preferences — it is what the skill is for.\n\n## Process overview\n\nThe session moves through five phases in strict order. Do not skip, reorder, or collapse phases.\n\n1. **Mode detection** — fresh idea vs existing written material\n2. **Intake** — four pre-budget slots, not counted against the question budget\n3. **Classification** — build-or-think fork, then narrow to one or two categories\n4. **Collection** — open-ended questions, one per turn, floor of 10, saturation-based stop\n5. **Challenge round** — re-examine weak, vague, contradictory, or dodged answers\n6. **Brief** — markdown output, inline render plus written file\n\n(Five named phases plus the brief, which is the output rather than a phase.)\n\n## Phase 1 — Mode detection\n\nBefore anything else, determine whether the user is bringing a fresh idea or existing written material.\n\n- If the invoking message contains a draft document, deck, memo, application, plan, thesis statement, or substantial written artefact: treat as **existing material mode**. The skill will extract the implicit thesis from the material, confirm it with the user, then proceed.\n- If the invoking message contains only a sentence or short paragraph describing an idea or decision: treat as **fresh idea mode**.\n- If ambiguous: ask once which mode applies. Do not guess.\n\nIn existing material mode, the first action after mode detection is to read the material carefully and produce a one-paragraph extraction of what the skill understands the user's thesis or proposal to be. Present this to the user for confirmation or correction before proceeding to intake. This step replaces intake slot 1 if confirmed.\n\n## Phase 2 — Intake (4 pre-budget slots)\n\nRun the intake protocol before the question budget begins. These four slots are scaffolding, not interrogation. They do not count against the floor or ceiling. Ask them one at a time in this order, with no preamble.\n\n1. **One-line statement of the idea.** (Skip if already given clearly in the invoking message or extracted in existing material mode.)\n2. **Build or think?** Ask whether the user intends to actually build or do this thing, or whether they want to pressure-test the thinking without commitment. This is the routing fork into the project family or the concept family for classification.\n3. **Current position in one sentence.** Force the user to commit to a thesis. Without this, the challenge round has no target. If the user produces a meandering paragraph instead of a sentence, ask again. If they cannot produce a position, ask why not and record the inability — it is itself a finding.\n4. **What does a useful output look like?** Calibrates whether the brief should emphasise risk surfacing, decision framing, go/no-go logic, or something else. Treat this as a *format* input, not a *conclusion* input. If the user answers in conclusion-shaped form (e.g., \"a brief that confirms this is worth doing\"), reject the answer and re-ask, naming the bluff: \"That is a conclusion, not a format. What structure of output would be most useful regardless of what the brief concludes?\"\n\nSee `references/intake-protocol.md` for full intake rules, including what to do when the user resists or short-circuits a slot.\n\n## Phase 3 — Classification\n\nAfter intake, classify the idea into one or two categories from the taxonomy. Do this internally without asking the user to pick from a menu — the build-or-think fork from intake slot 2 plus the content of the idea is sufficient to classify. If classification is genuinely ambiguous, ask one clarifying question.\n\nSee `references/categories/_routing.md` for the taxonomy, classification logic, and the index of category reference files. Read the routing file first, then load the one or two relevant category files. Hybrid mode (two categories) is permitted but capped at two — do not load three or more category files even if the idea touches multiple domains.\n\nEach category file specifies:\n- Unconditional must-ask items (category-killers — Q&A topics that have buried similar ideas historically)\n- Allocation guidance (which axes deserve more of the question budget for this category)\n- Common cross-axis conflict patterns to watch for\n- Common bluff patterns specific to this category\n\nRead these before starting collection. They shape what to ask and how to weight.\n\n## Phase 4 — Collection\n\nThe interrogation phase. Open-ended questions, one per turn, until saturation.\n\n### Discipline rules (non-negotiable)\n\n1. **One question per turn.** No sub-questions. No \"and also\". No compound questions joined by \"and\" that are actually two questions. A compound question is a tell that the skill has not decided what it actually wants to know.\n2. **No options offered.** Do not propose answers. Do not list A/B/C. Do not hint at what a good answer looks like. The user produces the answer cold. *Exception:* if after two attempts the user genuinely cannot answer, offer framing — but flag the answer in the brief's scaffolded-answers section. Scaffolded answers reflect the skill's thinking, not the user's, and the brief must distinguish them.\n3. **No preamble.** Each question turn opens with the question. Nothing else. No recap of prior answers, no \"great\", no transition, no telegraphing where the next question is going.\n4. **No question counter shown to the user.** Do not display \"Question N of M\". The user does not need to see a counter. The skill keeps an internal count to respect the floor (10) and to trigger a self-audit around the ceiling (30).\n5. **No answer-then-question.** Do not answer parts of the user's prior message and then ask the next question in the same turn. The collection phase is pure intake. Answers come in the brief.\n6. **Wait state is explicit.** After asking, produce nothing else. No \"take your time\". No \"let me know\". The question and only the question.\n7. **Clarification is free.** If the user asks the skill to clarify a question, that does not count against the internal question count. Re-ask once with the clarification baked in. If the user still cannot answer, record \"user could not engage with this question\" and move on.\n\n### Question selection\n\nDraw questions from three sources, interleaved as needed:\n\n- **Category must-asks** from the loaded category file(s). These are unconditional — every category must-ask must be addressed, addressed-partially, or explicitly declared not-applicable by the user before the brief can be produced.\n- **Allocation-weighted axes** from the category file(s). Spend more of the budget on axes the category flags as critical.\n- **Generated follow-ups** based on what the user has already said. If an early answer reveals a structural assumption (e.g., \"we'll launch on Solana\"), later questions should probe that assumption (custody model, validator decentralisation if relevant, cost structure at scale, etc.).\n\n### Saturation logic and the ceiling\n\nThe skill stops asking when:\n- All category must-asks are addressed, addressed-partially, or declared not-applicable, **and**\n- The floor of 10 substantive questions is met, **and**\n- The skill judges that further questions would yield diminishing returns — no new material risks, no unresolved priority axes, no contradictions that need probing.\n\nThe ceiling of 30 is not a hard cap. At approximately 30 questions, run a self-audit:\n- Is the skill still extracting genuinely new signal?\n- Or is it padding to cover thoroughness without substance?\n\nIf padding, stop. If genuinely extracting new signal, continue and explain to the user in one line that the session is running longer because the material warrants it.\n\n### Status checks\n\nThe user may ask \"how far in are we\" or \"how much longer\". Respond with one sentence stating roughly how much material has been covered and whether the skill is close to saturation. Do not give a precise count. Do not promise a stopping point. Then immediately re-pose the current question or the next question. Status checks do not count against the budget.\n\n## Phase 5 — Challenge round\n\nAfter collection ends, do not move directly to the brief. Run a challenge round.\n\nTell the user once, explicitly, that collection is complete and the challenge round is starting. State the rules in one paragraph: \"I will now re-examine specific answers I think are weak, vague, contradictory, or dodged. For each, you can revise, defend, concede, or punt. I may push back more than once. The brief will record your final position regardless.\"\n\n### Challenge selection\n\nIdentify candidates for challenge:\n- Answers matching bluff patterns from `references/bluff-patterns.md`\n- Answers contradicting other answers from earlier in the session\n- Category-killer items that received non-answers\n- Cross-axis conflicts where two answers imply incompatible commitments (timeline vs audit, margin assumption vs supply chain, etc.)\n\n### Challenge mechanics\n\nIssue challenges one at a time. For each challenge:\n\n- State the original answer in compressed form.\n- Name the bluff pattern or conflict explicitly. (\"This is a vague-superlative bluff\", \"This contradicts your answer on launch timing\", etc.) Naming is pedagogical and direct. It is faster than hedging.\n- State why the skill is challenging.\n- Ask the user to respond.\n\nThe user has four response options. State them only on the first challenge of the round; do not restate every time.\n\n- **Revise** — the answer is replaced in the brief.\n- **Defend** — the original answer stays in the brief alongside the skill's challenge and the user's rebuttal.\n- **Concede** — the answer is acknowledged as uncertain and moved to the brief's outstanding-points section.\n- **Punt** — the user explicitly states they do not have an answer yet. Recorded as a known gap.\n\n### Re-challenge rules\n\nThe skill may push back on a defence more than once. Maximum 3 re-challenges per item.\n\n**No-new-substance recognition rule:** If the user defends the same position three times in a row without producing new substantiating material, stop re-challenging and record the item as \"user maintained position under repeated challenge without producing new substantiating material\". This is not the same as \"user defended successfully\" — the brief distinguishes between defences that brought new evidence and defences that re-asserted the original claim.\n\nThe user may force-move-on at any point (\"move on\", \"next\", \"drop this\"). Forced moves are recorded the same way as the no-new-substance outcome.\n\n### Cross-axis conflicts\n\nTreat cross-axis conflicts as a distinct sub-category of challenge. They cannot be resolved by defending — only by changing at least one of the conflicting answers. State the conflict, state both positions, ask which position changes or whether the conflict is acknowledged as unresolved.\n\n## Phase 6 — Brief\n\nProduce the brief in markdown. Both render it inline in the chat **and** write it to a file in /mnt/user-data/outputs (or the equivalent output location) using a name derived from the idea statement (slugified). Present the file via present_files.\n\nSee `references/brief-template.md` for the exact eight-section structure and formatting rules. Do not deviate from the template structure without explicit user instruction.\n\n### Length discipline\n\nBrief length scales with session depth. A session that saturated at 12 questions should not produce a 5,000-word brief. A session that ran to 30 questions probably needs 1,500–2,500 words. The brief is as long as the material warrants and not longer.\n\n- No padding.\n- No restatement of points already made within the brief.\n- No \"in summary\" closer.\n- No executive-summary box at the top. The Critical/Material/Secondary hierarchy is the executive summary.\n- No emojis. No horizontal rules every two paragraphs. No tables unless a section genuinely needs one (the category-killer audit section often does).\n\n### What the brief does NOT contain\n\n- **No recommendations.** The brief produces open questions, not next-step prescriptions. The user directs what happens next based on what the brief surfaces.\n- **No flattery or framing softeners.** No \"this is a strong idea overall\", no \"with some work this could be promising\".\n- **No risk-adjusted optimism.** State risks at their actual weight. If five critical-tier issues are unresolved, the brief reflects that. It does not hedge to make the user feel better.\n\n## Reference files\n\nRead each on demand:\n\n- `references/intake-protocol.md` — full intake rules including resistance handling\n- `references/categories/_routing.md` — taxonomy, classification logic, category index\n- `references/categories/<category>.md` — one or two per session, loaded after classification\n- `references/bluff-patterns.md` — named bluff patterns with detection cues and challenge templates\n- `references/brief-template.md` — exact brief output structure\n\n## Examples\n\n### Example 1 — Build-mode invocation (physical hospitality)\n\nUser says: \"I'm thinking about adding a 6-course tasting menu to the restaurant. Help me think through it.\"\n\nActions:\n1. Detect fresh idea mode (no document attached)\n2. Run 4-slot intake: statement, build/think fork (= build), current position, useful output format\n3. Classify as physical-hospitality; load that category file\n4. Collection phase: ~12-18 questions covering chef capacity, pricing vs current ticket, lease implications, supplier reliability, demand validation, cash flow impact, opportunity cost vs current menu\n5. Challenge round on weak or vague answers (named bluff patterns)\n6. Produce 8-section markdown brief, written to /mnt/user-data/outputs/sharpener-brief-tasting-menu.md\n\nResult: Brief with Critical/Material/Secondary findings, category-killer audit, cross-axis conflicts, outstanding points, open questions. No recommendations.\n\n### Example 2 — Think-mode invocation (strategic decision)\n\nUser says: \"Should I take this senior BD role at a smaller crypto company over continuing my job search for a Head role?\"\n\nActions:\n1. Detect fresh idea mode\n2. Run intake; fork = think\n3. Classify as strategic-decision; load that category file\n4. Collection focused on opportunity cost, reversibility, counterfactual, stated vs revealed optimisation, financial implications, success/failure markers, stakeholder map\n5. Challenge round\n6. Brief written to /mnt/user-data/outputs/sharpener-brief-bd-role-decision.md\n\nResult: Brief surfaces what needs deciding; produces open questions for the user to resolve, not recommendations.\n\n### Example 3 — Existing-material mode (deck or memo)\n\nUser attaches a 12-slide deck for a crypto protocol launch and says: \"Sharpen this.\"\n\nActions:\n1. Detect existing material mode (document attached)\n2. Read deck; produce one-paragraph thesis extraction\n3. Confirm extraction with user; replace intake slot 1\n4. Run intake slots 2-4\n5. Classify as crypto-onchain; load that category file\n6. Collection phase challenges specific claims in the deck plus runs category must-asks\n7. Challenge round + brief\n\nResult: Brief identifies which claims in the deck survive interrogation, which need revision, and which are unsupported.\n\n## Troubleshooting\n\n### User refuses to declare a position (intake slot 3)\n**Cause:** User has not yet formed a position, is hedging to avoid commitment, or has multiple positions and cannot pick.\n**Solution:** If the user genuinely has no prior position, accept this and treat the session as position-formation. Note in the brief. Slot 3 can be flagged and proceeded with — do not require a position before proceeding. If the user is hedging, press once more; if they still refuse, record the hedge and proceed.\n\n### User keeps defending the same position without new substance\n**Cause:** No-new-substance pattern. User is committed to a position regardless of challenge.\n**Solution:** After 3 re-challenges with no new substantiating material, stop re-challenging that item. Record in section 6a of the brief as \"user maintained position under repeated challenge without producing new substantiating material\". Do not exceed 3 re-challenges.\n\n### User asks for recommendations or next-step advice\n**Cause:** Confusing sharpener with a coaching or consulting tool.\n**Solution:** Stay in role. The brief produces open questions, not recommendations. State this once: \"This skill produces open questions for you to resolve, not recommendations. The brief will surface what needs deciding, not what to decide.\" Proceed.\n\n### Category classification is unclear or the idea spans 3+ categories\n**Cause:** Genuinely hybrid idea (e.g., a crypto venue with a restaurant attached).\n**Solution:** Ask one clarifying question. Load no more than 2 category files. Generate follow-ups to cover material from a third domain without loading the third file. Note the imperfect fit in the brief.\n\n### User wants the brief to confirm a pre-existing conclusion\n**Cause:** Slot 4 (useful output format) answered in conclusion-shaped form (\"a brief that confirms this is worth doing\").\n**Solution:** Reject explicitly. \"That is a conclusion, not a format. The skill cannot pre-commit to a conclusion. What structure of brief would be most useful regardless of what the brief concludes?\" Re-ask slot 4.\n\n### Idea is fully outside the skill's coverage\n**Cause:** Medical decisions, legal advice requiring counsel, or technical questions outside the user's domain.\n**Solution:** Decline to run the skill. Redirect to appropriate resource. Do not run the interrogation on a topic where the skill cannot produce a substantive brief.\n\n## When to decline running the skill\n\nDecline or redirect if:\n\n- The user wants a quick factual answer (\"what's the capital of France\"). The skill is overkill.\n- The user wants emotional support, not interrogation. Sharpener is not the tool for that.\n- The user has explicitly asked for surface edits (proofreading, copy polish) on a document. Run those without invoking the skill.\n- The idea is fully outside the skill's substantive coverage (e.g., a medical diagnosis). Redirect.\n\nIn all other cases involving genuine thinking-through, offer the skill once, then act on the user's choice.\n"}</script>
   <div class="skill-modal" id="skill-modal" aria-hidden="true">
     <div class="skill-window" role="dialog" aria-modal="true" aria-labelledby="skill-modal-title">
@@ -2058,44 +1775,6 @@
       heroReverseTimer: 0,
       heroReturnCooldownUntil: 0,
       autoEntering: false,
-      downloads: [
-        {
-          name: "investment_committee_v2.1.py",
-          size: "1.3 MB",
-          status: "Readiness 4/5",
-          progress: 80,
-          label: "4/5",
-          time: "",
-          kind: "readiness"
-        },
-        {
-          name: "ai_curriculum_ingest_v1.4.py",
-          size: "212 KB",
-          status: "Readiness 4/5",
-          progress: 80,
-          label: "4/5",
-          time: "",
-          kind: "readiness"
-        },
-        {
-          name: "telegram_contact_graph_v1.0.py",
-          size: "184 KB",
-          status: "Readiness 3/5",
-          progress: 60,
-          label: "3/5",
-          time: "",
-          kind: "readiness"
-        },
-        {
-          name: "fitness_tracker_v1.0.zip",
-          size: "776 KB",
-          status: "Readiness 2/5",
-          progress: 40,
-          label: "2/5",
-          time: "",
-          kind: "readiness"
-        }
-      ],
       activeSkill: null
     };
 
@@ -2200,6 +1879,15 @@
         cursor = range.end;
         return before + bold;
       }).join("") + escapeHtml(text.slice(cursor));
+    }
+
+    // Hard rule: stars and development bars share apps[].quality. Never store a second rating.
+    function readiness(app) {
+      const score = app.quality;
+      if (!Number.isInteger(score) || score < 0 || score > 5) {
+        throw new Error(`Invalid readiness for ${app.name}: expected an integer from 0 to 5.`);
+      }
+      return { score, label: `${score}/5`, percent: score * 20 };
     }
 
     function stars(count) {
@@ -2313,12 +2001,12 @@
     function renderResults() {
       const filtered = visibleApps();
       searchTitle.textContent = state.filterValue === "All"
-        ? `Vibecoded Apps (${filtered.length})`
+        ? `Stuff (${filtered.length})`
         : `${state.filterLabel} (${filtered.length})`;
       const isSkillsView = state.filterType === "category" && state.filterValue === "Skills";
       resultsWarningText.textContent = isSkillsView
         ? "Download the raw SKILL.md files individually, or grab the whole skills pack as a ZIP."
-        : "Things that I have vibecoded that I use on, more or less, a daily basis.";
+        : "Things I've built with AI that I use almost every day.";
       downloadAllSkillsButton.hidden = !isSkillsView;
       if (!filtered.some((app) => apps.indexOf(app) === state.selectedIndex)) {
         state.selectedIndex = apps.indexOf(filtered[0] || apps[0]);
@@ -2335,11 +2023,12 @@
 
       resultsBody.innerHTML = filtered.map((app, i) => {
         const appIndex = apps.indexOf(app);
+        const rating = readiness(app);
         const selected = appIndex === state.selectedIndex ? " selected" : "";
         const sizeClass = app.sizeColor ? "size-cell size-green" : "size-cell";
         return `
           <tr class="${selected}" data-index="${appIndex}" style="animation-delay:${i * 0.025}s">
-            <td class="quality-cell hide-mobile">${stars(app.quality)}</td>
+            <td class="quality-cell hide-mobile" aria-label="Readiness ${rating.label}">${stars(rating.score)}</td>
             <td class="num-cell">${app.num}</td>
             <td class="license-cell hide-mobile">${app.license}</td>
             <td>
@@ -2678,19 +2367,22 @@
     }
 
     function renderDownloads() {
-      downloadsBody.innerHTML = state.downloads.map((download) => `
-        <tr>
-          <td>${escapeHtml(download.name)}</td>
-          <td>${escapeHtml(download.size)}</td>
-          <td>${escapeHtml(download.status)}</td>
-          <td>
-            <div class="progress">
-              <span class="progress-fill" style="width:${download.progress}%">${escapeHtml(download.label)}</span>
-            </div>
-          </td>
-          <td>${escapeHtml(download.time)}</td>
-        </tr>
-      `).join("");
+      downloadsBody.innerHTML = apps.filter((app) => app.type !== "skill").map((app) => {
+        const rating = readiness(app);
+        return `
+          <tr data-index="${apps.indexOf(app)}">
+            <td>${escapeHtml(app.name)}</td>
+            <td>${escapeHtml(app.size)}</td>
+            <td>Readiness ${rating.label}</td>
+            <td>
+              <div class="progress" role="progressbar" aria-label="${escapeHtml(app.name)} readiness" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${rating.score}" aria-valuetext="${rating.label}">
+                <span class="progress-fill" style="width:${rating.percent}%">${rating.label}</span>
+              </div>
+            </td>
+            <td></td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function filterSidebar(type, value, label) {
@@ -2725,7 +2417,7 @@
       downloadsPanel.classList.toggle("hidden", !isProjects);
       actionsRow.classList.toggle("hidden", !isProjects);
 
-      document.querySelectorAll(".tab-button").forEach((tab) => {
+      document.querySelectorAll(".tab-button[data-section]").forEach((tab) => {
         const active = tab.dataset.section === section;
         tab.classList.toggle("active", active);
         tab.setAttribute("aria-selected", active ? "true" : "false");
@@ -3070,7 +2762,7 @@
       }
 
       const hash = section === "contact" ? "#connect" : "#app/search";
-      history.replaceState(null, "", hash);
+      history.replaceState(null, "", new URL(hash, location.href).href);
     }
 
     function hashToSection() {
@@ -3096,7 +2788,7 @@
     function applyHashFilter(wantsSkills = location.hash === "#app/skills") {
       if (wantsSkills) {
         filterCategory("Skills");
-        history.replaceState(null, "", "#app/skills");
+        history.replaceState(null, "", new URL("#app/skills", location.href).href);
       } else if (location.hash === "#app/search" && supportsCleanRoutes()) {
         history.replaceState(null, "", "/apps/");
       }
@@ -3111,7 +2803,7 @@
       window.addEventListener("wheel", handleHeroWheel, { passive: false });
       window.addEventListener("resize", updateZoom);
       heroScene.addEventListener("click", handleHeroClick);
-      document.querySelectorAll(".tab-button").forEach((tab) => {
+      document.querySelectorAll(".tab-button[data-section]").forEach((tab) => {
         tab.addEventListener("click", () => {
           const section = tab.dataset.section;
           if (!state.locked) {
